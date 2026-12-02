@@ -13,7 +13,10 @@ extends CharacterBody2D
 @onready var smash_ray: RayCast2D = $SmashRay
 @onready var smash_ray_left: RayCast2D = $SmashRay2
 @onready var smash_ray_right: RayCast2D = $SmashRay3
-@export var min_smash_speed: float = 20.0
+@onready var jump_sfx: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var land_sfx: AudioStreamPlayer2D = $AudioStreamPlayer2D2
+@onready var swap_sfx: AudioStreamPlayer2D = $AudioStreamPlayer2D3
+@export var min_smash_speed: float = 1.0
 @onready var crt_material: ShaderMaterial = get_parent().get_node("Filter").material
 var base_gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var carrying_light: bool = false
@@ -42,6 +45,7 @@ func _physics_process(delta: float) -> void:
 		is_active = not is_active
 		light.is_active = not is_active
 		play_swap_pulse()
+		swap_sfx.play()
 	if carrying_light and light.is_active:
 		stop_carrying()
 	if not carrying_light and is_active:
@@ -59,6 +63,7 @@ func _physics_process(delta: float) -> void:
 		glow.visible = true
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = jump_velocity
+			jump_sfx.play()
 		var direction := Input.get_axis("ui_left", "ui_right")
 		var target_speed := direction * speed
 		var change_rate = acceleration if direction != 0.0 else friction
@@ -94,6 +99,7 @@ func _physics_process(delta: float) -> void:
 						broke_any = true
 		if broke_any:
 			velocity.y *= 0.5
+			land_sfx.play()
 			if camera and camera.has_method("add_shake"):
 				camera.add_shake(5.0)
 	move_and_slide()
@@ -123,7 +129,6 @@ func stop_carrying() -> void:
 	var source_shape: CollisionShape2D = light.get_node(
         "CollisionShape2D"
 	)
-	
 	light.global_position = global_position + light_offset
 	light.velocity = velocity
 	carrying_light = false
@@ -134,7 +139,6 @@ func stop_carrying() -> void:
 	
 func apply_launch(launch_power: float) -> void:
 	velocity.y = launch_power
-
 
 func play_swap_pulse():
 	var tween = create_tween()
@@ -154,6 +158,7 @@ func landing_shake():
 	tween.tween_property(camera, "offset", Vector2(0, 2), 0.04)
 	tween.tween_property(camera, "offset", Vector2(0, -2), 0.04)
 	tween.tween_property(camera, "offset", Vector2.ZERO, 0.08)
+	land_sfx.play()
 	
 func spawn_break_particles(world_pos: Vector2) -> void:
 	var particles := CPUParticles2D.new()

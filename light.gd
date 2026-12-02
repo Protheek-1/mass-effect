@@ -13,6 +13,8 @@ extends CharacterBody2D
 @onready var floor_ray_right: RayCast2D = $FloorRayRight
 @onready var head_ray: RayCast2D = $HeadRay
 @onready var heavy = get_parent().get_node("Heavy")
+@onready var jump_sfx: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var swap_sfx: AudioStreamPlayer2D = $AudioStreamPlayer2D2
 @onready var glow: PointLight2D = $PointLight2D
 var base_gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var carried_by_heavy: bool = false
@@ -45,7 +47,7 @@ func _physics_process(delta: float) -> void:
 			and not heavy_on_top
 		):
 			velocity.y = jump_velocity
-		
+			jump_sfx.play()
 		var direction := Input.get_axis("ui_left", "ui_right")
 		var target_speed := direction * speed
 		var change_rate := (

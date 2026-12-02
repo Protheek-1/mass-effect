@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cy5gut2kau0sj" path="res://pressure_plate.gd" id="1_8bqyo"]
 [ext_resource type="Texture2D" uid="uid://dip7je58nvguh" path="res://pressure_plate-Sheet.png" id="1_uot4y"]
+[ext_resource type="AudioStream" uid="uid://dgln0dwvda1sb" path="res://land_heavy.wav" id="3_djmga"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8bqyo"]
 atlas = ExtResource("1_uot4y")
@@ -49,3 +50,7 @@ shape = SubResource("RectangleShape2D_dcsxo")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2042423496]
 polygon = PackedVector2Array(-9, 0, -15, 5, 15, 5, 9, 0)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2031494677]
+stream = ExtResource("3_djmga")
+volume_db = -6.568

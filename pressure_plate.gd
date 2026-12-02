@@ -3,6 +3,7 @@ class_name PressurePlate
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
+@onready var press_sfx: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 var bodies_on_plate: int = 0
 var collision_rest_y: float = 0.0
@@ -55,7 +56,7 @@ func _set_pressed(pressed: bool) -> void:
 					_spawn_phase_particles(world_pos, any_pressed)
 			layer.collision_enabled = not any_pressed
 			layer.modulate.a = 0.20 if any_pressed else 1.0
-		
+	press_sfx.play()
 func _spawn_phase_particles(world_pos: Vector2, _phasing_out: bool) -> void:
 	var particles := CPUParticles2D.new()
 	particles.global_position = world_pos       

@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b6k7aanibyenj" path="res://heavy.gd" id="1_ojdgy"]
 [ext_resource type="Texture2D" uid="uid://woypftspquru" path="res://heavy-Sheet.png" id="2_eb85f"]
+[ext_resource type="AudioStream" uid="uid://cyvhlj17creij" path="res://jump_heavy.wav" id="3_ivfxq"]
+[ext_resource type="AudioStream" uid="uid://dgln0dwvda1sb" path="res://land_heavy.wav" id="4_x1vjj"]
+[ext_resource type="AudioStream" uid="uid://dp12pbmj2mm2a" path="res://swap.wav" id="5_x1vjj"]
 
 [sub_resource type="Gradient" id="Gradient_5qqhr"]
 offsets = PackedFloat32Array(0, 0.3846154, 0.74125874)
@@ -141,3 +144,14 @@ target_position = Vector2(0, 62.500183)
 [node name="SmashRay3" type="RayCast2D" parent="." unique_id=584482321]
 position = Vector2(56.25026, 131.25037)
 target_position = Vector2(0, 62.500183)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1899036828]
+stream = ExtResource("3_ivfxq")
+volume_db = -8.757
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=332772810]
+stream = ExtResource("4_x1vjj")
+volume_db = -4.379
+
+[node name="AudioStreamPlayer2D3" type="AudioStreamPlayer2D" parent="." unique_id=1021247097]
+stream = ExtResource("5_x1vjj")
