@@ -9,7 +9,7 @@ var timer_lerp: float = 0.0
 
 		
 func _unhandled_input(event: InputEvent) -> void:
-	if not timer_running:
+	if not timer_running and not timer_running:
 		if (
 			event.is_action_pressed("ui_left")
 			or event.is_action_pressed("ui_right")

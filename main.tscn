@@ -94,7 +94,7 @@ metadata/_edit_lock_ = true
 [node name="BreakableTiles" type="TileMapLayer" parent="." unique_id=1112050147 groups=["breakable"]]
 z_index = 2
 position = Vector2(2, 2)
-tile_map_data = PackedByteArray("AABCAP//AwAAAAAAAABCAAAAAwAAAAAAAABCAAEAAwAAAAAAAABCAAIAAwAAAAAAAABCAAMAAwAAAAAAAABeAP7/AwAAAAAAAABiAAAAAwAAAAAAAABiAAEAAwAAAAAAAABiAAIAAwAAAAAAAABiAAMAAwAAAAAAAABqAPn/AQAAAAAAAABRAAMAAwAAAAAAAABRAAIAAwAAAAAAAABRAAEAAwAAAAAAAABRAAAAAwAAAAAAAABRAP//AwAAAAAAAAAkAAMAAwAAAAAAAAAkAAIAAwAAAAAAAABwAP7/AwAAAAAAAABwAP//AwAAAAAAAABwAAAAAwAAAAAAAAByAAAAAwAAAAAAAAByAAEAAwAAAAAAAAByAAIAAwAAAAAAAAByAAMAAwAAAAAAAACEAAMAAwAAAAAAAACEAAIAAwAAAAAAAACEAAEAAwAAAAAAAACEAAAAAwAAAAAAAACEAP//AwAAAAAAAACSAP//AwAAAAAAAACRAAEAAwAAAAAAAACUAP7/AwAAAAAAAACTAAAAAwAAAAAAAACSAP3/AwAAAAAAAACUAPz/AwAAAAAAAACVAP3/AwAAAAAAAACWAP//AwAAAAAAAACUAAAAAwAAAAAAAACTAAIAAwAAAAAAAACRAAMAAwAAAAAAAACRAPz/AwAAAAAAAACQAAIAAwAAAAAAAACTAP7/AwAAAAAAAACVAP//AwAAAAAAAACRAAAAAwAAAAAAAACSAAIAAwAAAAAAAACUAP3/AwAAAAAAAACSAAEAAwAAAAAAAACWAAAAAwAAAAAAAACQAP7/AwAAAAAAAACRAP7/AwAAAAAAAACQAP//AwAAAAAAAACRAP//AwAAAAAAAAChAP//AwAAAAAAAAChAAAAAwAAAAAAAAClAAAAAwAAAAAAAACmAAAAAwAAAAAAAAChAP7/AwAAAAAAAAA=")
+tile_map_data = PackedByteArray("AABCAP//AwAAAAAAAABCAAAAAwAAAAAAAABCAAEAAwAAAAAAAABCAAIAAwAAAAAAAABCAAMAAwAAAAAAAABeAP7/AwAAAAAAAABiAAAAAwAAAAAAAABiAAEAAwAAAAAAAABiAAIAAwAAAAAAAABiAAMAAwAAAAAAAABqAPn/AQAAAAAAAABRAAMAAwAAAAAAAABRAAIAAwAAAAAAAABRAAEAAwAAAAAAAABRAAAAAwAAAAAAAABRAP//AwAAAAAAAAAkAAMAAwAAAAAAAAAkAAIAAwAAAAAAAABwAP7/AwAAAAAAAABwAP//AwAAAAAAAABwAAAAAwAAAAAAAAByAAAAAwAAAAAAAAByAAEAAwAAAAAAAAByAAIAAwAAAAAAAAByAAMAAwAAAAAAAACEAAMAAwAAAAAAAACEAAIAAwAAAAAAAACEAAEAAwAAAAAAAACEAAAAAwAAAAAAAACEAP//AwAAAAAAAACSAP//AwAAAAAAAACRAAEAAwAAAAAAAACUAP7/AwAAAAAAAACTAAAAAwAAAAAAAACSAP3/AwAAAAAAAACUAPz/AwAAAAAAAACVAP3/AwAAAAAAAACWAP//AwAAAAAAAACUAAAAAwAAAAAAAACTAAIAAwAAAAAAAACRAAMAAwAAAAAAAACRAPz/AwAAAAAAAACQAAIAAwAAAAAAAACTAP7/AwAAAAAAAACVAP//AwAAAAAAAACRAAAAAwAAAAAAAACSAAIAAwAAAAAAAACUAP3/AwAAAAAAAACSAAEAAwAAAAAAAACWAAAAAwAAAAAAAACQAP7/AwAAAAAAAACRAP7/AwAAAAAAAACQAP//AwAAAAAAAACRAP//AwAAAAAAAAChAP//AwAAAAAAAAChAAAAAwAAAAAAAAClAAAAAwAAAAAAAACmAAAAAwAAAAAAAAChAP7/AwAAAAAAAACTAAMAAwAAAAAAAAA=")
 tile_set = SubResource("TileSet_dcsxo")
 physics_quadrant_size = 32
 metadata/_edit_lock_ = true
@@ -452,15 +452,15 @@ position = Vector2(-138, 96)
 position = Vector2(-133, -65)
 
 [node name="Label" type="Label" parent="." unique_id=1140927904]
-offset_left = 5517.0
-offset_top = -170.0
-offset_right = 5857.0
-offset_bottom = -29.0
+offset_left = 5525.0
+offset_top = -175.0
+offset_right = 5865.0
+offset_bottom = -34.0
 theme_override_colors/font_color = Color(0.7015011, 0.8552672, 0.95752364, 1)
 theme_override_constants/line_spacing = -7
 theme_override_fonts/font = ExtResource("7_kek77")
 theme_override_font_sizes/font_size = 80
-text = "Yay u win !"
+text = "Yay u win  "
 metadata/_edit_use_anchors_ = true
 
 [node name="Label2" type="Label" parent="." unique_id=2092619730]
@@ -475,6 +475,90 @@ theme_override_font_sizes/font_size = 80
 text = ":)"
 metadata/_edit_use_anchors_ = true
 
+[node name="Label4" type="Label" parent="." unique_id=1295810537]
+offset_left = 5451.0
+offset_top = -47.0
+offset_right = 5791.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(0.7015011, 0.8552672, 0.95752364, 1)
+theme_override_constants/line_spacing = -7
+theme_override_fonts/font = ExtResource("7_kek77")
+theme_override_font_sizes/font_size = 32
+text = "Wow you did it"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label5" type="Label" parent="." unique_id=2026824077]
+offset_left = 5729.0
+offset_top = 21.0
+offset_right = 6069.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0.7015011, 0.8552672, 0.95752364, 1)
+theme_override_constants/line_spacing = -7
+theme_override_fonts/font = ExtResource("7_kek77")
+theme_override_font_sizes/font_size = 32
+text = "your amazing"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label6" type="Label" parent="." unique_id=435939762]
+offset_left = 5526.0
+offset_top = 21.0
+offset_right = 5866.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0.7015011, 0.8552672, 0.95752364, 1)
+theme_override_constants/line_spacing = -7
+theme_override_fonts/font = ExtResource("7_kek77")
+theme_override_font_sizes/font_size = 32
+text = "incredible"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label7" type="Label" parent="." unique_id=1602986757]
+offset_left = 5670.0
+offset_top = -25.0
+offset_right = 6010.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(0.7015011, 0.8552672, 0.95752364, 1)
+theme_override_constants/line_spacing = -7
+theme_override_fonts/font = ExtResource("7_kek77")
+theme_override_font_sizes/font_size = 32
+text = "woah"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label10" type="Label" parent="." unique_id=1106472224]
+offset_left = 5799.0
+offset_top = -47.0
+offset_right = 6139.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(0.7015011, 0.8552672, 0.95752364, 1)
+theme_override_constants/line_spacing = -7
+theme_override_fonts/font = ExtResource("7_kek77")
+theme_override_font_sizes/font_size = 32
+text = "speedy"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label8" type="Label" parent="." unique_id=539445457]
+offset_left = 5461.0
+offset_top = 72.0
+offset_right = 5801.0
+offset_bottom = 213.0
+theme_override_colors/font_color = Color(0.7015011, 0.8552672, 0.95752364, 1)
+theme_override_constants/line_spacing = -7
+theme_override_fonts/font = ExtResource("7_kek77")
+theme_override_font_sizes/font_size = 32
+text = "awesome"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label9" type="Label" parent="." unique_id=248564113]
+offset_left = 5793.0
+offset_top = 83.0
+offset_right = 6133.0
+offset_bottom = 224.0
+theme_override_colors/font_color = Color(0.7015011, 0.8552672, 0.95752364, 1)
+theme_override_constants/line_spacing = -7
+theme_override_fonts/font = ExtResource("7_kek77")
+theme_override_font_sizes/font_size = 32
+text = "so cool"
+metadata/_edit_use_anchors_ = true
+
 [node name="Label3" type="Label" parent="." unique_id=774547466]
 offset_left = 1352.0
 offset_top = -152.0
@@ -487,6 +571,18 @@ theme_override_font_sizes/font_size = 16
 text = "i wonder if heavy is
 strong enough to jump
 with light on his head"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label11" type="Label" parent="." unique_id=1896735812]
+offset_left = 521.0
+offset_top = 8.0
+offset_right = 861.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.82577205, 0.91481435, 0.9752467, 1)
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("7_kek77")
+theme_override_font_sizes/font_size = 16
+text = "beeeeg jump"
 metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1852099304 node_paths=PackedStringArray("player")]

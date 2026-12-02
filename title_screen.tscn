@@ -95,7 +95,7 @@ offset_left = 465.0
 offset_top = 255.00003
 offset_right = 1305.0
 offset_bottom = 475.00003
-theme_override_colors/font_color = Color(0.35236585, 0.34969792, 0.3209227, 1)
+theme_override_colors/font_color = Color(0.29192, 0.3623345, 0.37819806, 1)
 theme_override_fonts/font = ExtResource("1_ig5kc")
 theme_override_font_sizes/font_size = 240
 text = "Effect"
@@ -149,33 +149,33 @@ text = "Controls"
 
 [node name="MovementLabel" type="Label" parent="ControlsPanel" unique_id=886652000]
 layout_mode = 0
-offset_left = 251.25002
-offset_top = 181.8421
-offset_right = 683.25
-offset_bottom = 211.8421
+offset_left = 207.5
+offset_top = 182.29166
+offset_right = 639.5
+offset_bottom = 212.29166
 theme_override_fonts/font = ExtResource("1_ig5kc")
 theme_override_font_sizes/font_size = 32
 text = "Movement:   WASD or arrow keys"
 
 [node name="SwapLabel" type="Label" parent="ControlsPanel" unique_id=1850163575]
 layout_mode = 0
-offset_left = 250.0
-offset_top = 232.89474
-offset_right = 442.0
-offset_bottom = 262.89474
+offset_left = 206.24997
+offset_top = 233.3443
+offset_right = 518.25
+offset_bottom = 263.3443
 theme_override_fonts/font = ExtResource("1_ig5kc")
 theme_override_font_sizes/font_size = 32
 text = "swap:   space or enter"
 
 [node name="RestartLabel" type="Label" parent="ControlsPanel" unique_id=2035360893]
 layout_mode = 0
-offset_left = 253.125
-offset_top = 282.8947
-offset_right = 415.12503
-offset_bottom = 312.8947
+offset_left = 209.37497
+offset_top = 283.34427
+offset_right = 461.37497
+offset_bottom = 313.34427
 theme_override_fonts/font = ExtResource("1_ig5kc")
 theme_override_font_sizes/font_size = 32
-text = "Restart:   R"
+text = "Restart level:   R"
 
 [node name="BackButton" type="Button" parent="ControlsPanel" unique_id=54381333]
 layout_mode = 0

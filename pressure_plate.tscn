@@ -49,7 +49,7 @@ shape = SubResource("RectangleShape2D_dcsxo")
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1493556603]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2042423496]
-polygon = PackedVector2Array(-9, 0, -15, 5, 15, 5, 9, 0)
+polygon = PackedVector2Array(-8, 0, -15, 5, 15, 5, 8, 0)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2031494677]
 stream = ExtResource("3_djmga")
