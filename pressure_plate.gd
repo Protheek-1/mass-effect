@@ -82,5 +82,5 @@ func _spawn_phase_particles(world_pos: Vector2, _phasing_out: bool) -> void:
 	grad.set_color(1, Color("#272D3400"))
 	grad.add_point(0.5, Color("#55606B"))
 	particles.color_ramp = grad
-	get_parent().add_child(particles)
+	get_parent().add_child.call_deferred(particles)
 	particles.finished.connect(particles.queue_free)

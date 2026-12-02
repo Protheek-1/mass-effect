@@ -6,6 +6,49 @@ var light_body: CharacterBody2D
 var heavy_goal: Door
 var light_goal: Door
 var transitioning := false
+var last_heavy_door: Door
+var last_light_door: Door
+var saved_tiles: Dictionary = {}
+
+func _ready() -> void:
+	_snapshot_breakable_tiles()
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("reset_level") and not transitioning:
+		reset_room()
+		
+func reset_room() -> void:
+	var heavy: CharacterBody2D = get_tree().current_scene.get_node_or_null("Heavy")
+	var light: CharacterBody2D = get_tree().current_scene.get_node_or_null("Light")
+	if last_heavy_door == null or last_light_door == null:
+		get_tree().reload_current_scene()
+		return
+	if heavy:
+		if "carrying_light" in heavy and heavy.carrying_light:
+			heavy.stop_carrying()
+		teleport_character(heavy, last_heavy_door)
+	if light:
+		teleport_character(light, last_light_door)
+	var breakable: TileMapLayer = get_tree().current_scene.get_node_or_null("BreakableTiles")
+	if breakable:
+		breakable.clear()
+		for cell: Vector2i in saved_tiles:
+			var data: Array = saved_tiles[cell]
+			breakable.set_cell(cell, data[0], data[1], data[2])
+		breakable.collision_enabled = true
+		breakable.modulate.a = 1.0
+
+func _snapshot_breakable_tiles() -> void:
+	saved_tiles.clear()
+	var breakable: TileMapLayer = get_tree().current_scene.get_node_or_null("BreakableTiles")
+	if breakable:
+		for cell in breakable.get_used_cells():
+			saved_tiles[cell] = [
+				breakable.get_cell_source_id(cell),
+				breakable.get_cell_atlas_coords(cell),
+				breakable.get_cell_alternative_tile(cell)
+			]
+	
 func _enter_tree() -> void:
 	add_to_group("door_manager")
 	
@@ -99,7 +142,16 @@ func complete_door_transition(door: Door) -> void:
 		door.partner_door.entered_body,
 		door.partner_door.linked_door
 	)
-	if door.linked_door and (door.linked_door.name == "Door27" or door.linked_door.name == "Door28"):
+	
+	for d in [door.linked_door, door.partner_door.linked_door]:
+		if d:
+			if d.allowed_character == Door.CharacterType.HEAVY:
+				last_heavy_door = d
+			elif d.allowed_character == Door.CharacterType.LIGHT:
+				last_light_door = d
+	_snapshot_breakable_tiles()
+	
+	if door.linked_door and (door.linked_door.name == "Door40" or door.linked_door.name == "Door41"):
 		var main_scene := get_tree().current_scene
 		if main_scene and main_scene.has_method("finish_timer"):
 			main_scene.finish_timer()

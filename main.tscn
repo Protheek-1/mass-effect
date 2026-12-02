@@ -55,9 +55,6 @@ shader_parameter/scanline_spacing = 4.0
 shader_parameter/vignette_intensity = 0.18
 shader_parameter/swap_pulse = 0.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dcsxo"]
-size = Vector2(6174, 372)
-
 [node name="Main" type="Node2D" unique_id=455958899]
 script = ExtResource("1_5vw27")
 metadata/_edit_lock_ = true
@@ -331,7 +328,7 @@ partner_door = NodePath("../Door34")
 
 [node name="Door34" parent="Doors" unique_id=407103760 node_paths=PackedStringArray("linked_door", "partner_door") instance=ExtResource("2_7mycd")]
 z_index = -1
-position = Vector2(4343, -109)
+position = Vector2(4343, -107)
 linked_door = NodePath("../Door35")
 allowed_character = 1
 partner_door = NodePath("../Door33")
@@ -357,15 +354,17 @@ linked_door = NodePath("../DoorFinal3")
 allowed_character = 1
 partner_door = NodePath("../Door37")
 
-[node name="Door40" parent="Doors" unique_id=1680728586 node_paths=PackedStringArray("partner_door") instance=ExtResource("2_7mycd")]
+[node name="Door40" parent="Doors" unique_id=1680728586 node_paths=PackedStringArray("linked_door", "partner_door") instance=ExtResource("2_7mycd")]
 z_index = -1
 position = Vector2(5373, 85)
+linked_door = NodePath("../Door42")
 allowed_character = 0
 partner_door = NodePath("../Door41")
 
-[node name="Door41" parent="Doors" unique_id=1655003627 node_paths=PackedStringArray("partner_door") instance=ExtResource("2_7mycd")]
+[node name="Door41" parent="Doors" unique_id=1655003627 node_paths=PackedStringArray("linked_door", "partner_door") instance=ExtResource("2_7mycd")]
 z_index = -1
 position = Vector2(5309, 85)
+linked_door = NodePath("../DoorFinal4")
 allowed_character = 1
 partner_door = NodePath("../Door40")
 
@@ -411,6 +410,20 @@ door_type = 1
 linked_door = NodePath("../Door38")
 allowed_character = 1
 
+[node name="Door42" parent="Doors" unique_id=1689198125 node_paths=PackedStringArray("linked_door") instance=ExtResource("2_7mycd")]
+z_index = -1
+position = Vector2(5716, 86)
+door_type = 1
+linked_door = NodePath("../Door40")
+allowed_character = 0
+
+[node name="DoorFinal4" parent="Doors" unique_id=1174923451 node_paths=PackedStringArray("linked_door") instance=ExtResource("2_7mycd")]
+z_index = -1
+position = Vector2(5648, 86)
+door_type = 1
+linked_door = NodePath("../Door41")
+allowed_character = 1
+
 [node name="PressurePlate" parent="." unique_id=956902454 instance=ExtResource("7_ycdy4")]
 position = Vector2(2674, 125)
 
@@ -433,10 +446,10 @@ position = Vector2(5138, -98)
 position = Vector2(5362, -35)
 
 [node name="Heavy" parent="." unique_id=1903036429 instance=ExtResource("2_1bvp3")]
-position = Vector2(-100, 105)
+position = Vector2(-138, 96)
 
 [node name="Light" parent="." unique_id=199912418 instance=ExtResource("4_272bh")]
-position = Vector2(-147, -83)
+position = Vector2(-133, -65)
 
 [node name="Label" type="Label" parent="." unique_id=1140927904]
 offset_left = 5517.0
@@ -502,16 +515,7 @@ theme_override_fonts/font = ExtResource("7_kek77")
 theme_override_font_sizes/font_size = 24
 text = "00:00:00"
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1903750119]
-visible = false
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1612674573]
-position = Vector2(2867, -31)
-shape = SubResource("RectangleShape2D_dcsxo")
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Area2D" unique_id=1373681518]
-position = Vector2(29, 32)
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1186738946]
 stream = ExtResource("14_w48qg")
 volume_db = -4.439
 autoplay = true
